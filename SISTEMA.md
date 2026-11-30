@@ -1,6 +1,6 @@
 # Sistema da madrugada — Dúvida Cabeluda
 
-Este arquivo é o roteiro da tarefa agendada que roda toda madrugada. Ele cria **3 vídeos novos** de curiosidade e os **agenda direto** no Buffer para o mesmo dia, às **11:30, 17:00 e 19:00** (horário de Brasília, -03:00), no Instagram, no TikTok e no Facebook.
+Este arquivo é o roteiro da tarefa agendada que roda toda madrugada. Ele cria **3 vídeos novos** de curiosidade e os **agenda direto** no Buffer às **11:30, 17:00 e 19:00** (no primeiro dia livre, normalmente o próprio dia) (horário de Brasília, -03:00), no Instagram, no TikTok e no Facebook.
 
 O dono do perfil delegou ao Claude a escolha dos temas, os roteiros, as legendas e os horários. Ele não aprova antes. Por isso o Revisor (etapa 3) é obrigatório e nada sai sem passar por ele.
 
@@ -93,7 +93,7 @@ Depois rode:
 - Copie os MP4 para `videos/` no repositório e acrescente os 3 temas em `temas.md`. Também copie `noite/<key>/` para `exemplos/<key>/`, mas só o `part.js` e o `<key>.json`.
 - Faça um commit só, com a mensagem `Madrugada <data>: <tema1>, <tema2>, <tema3>`, e dê push com `git -c push.negotiate=true push origin main`.
 - Link de cada vídeo: `https://raw.githubusercontent.com/escolhauteis-source/duvidacabeluda-videos/main/videos/duvida_cabeluda_<key>.mp4`
-- No Buffer, faça um `create_post` por vídeo e por canal, com `schedulingType` `automatic`, `mode` `customScheduled` e `dueAt` no dia de hoje às `11:30:00-03:00`, `17:00:00-03:00` e `19:00:00-03:00` (um vídeo em cada horário). Se algum horário já tiver passado, use o próximo horário livre do dia.
+- No Buffer, faça um `create_post` por vídeo e por canal, com `schedulingType` `automatic`, `mode` `customScheduled` e `dueAt` às `11:30:00-03:00`, `17:00:00-03:00` e `19:00:00-03:00` (um vídeo em cada horário), no **primeiro dia, a partir de hoje, que ainda não tenha nenhum post agendado** no Buffer (veja com `list_posts`). Assim nunca saem dois vídeos no mesmo horário, e se houver fila os novos vão para o dia seguinte.
   - Instagram `6b0c8fde8541f09ecbea1717`: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: true}`
   - TikTok `6b0c90548541f09ecbea1a15`: `metadata.tiktok = {title: <pergunta>, isAiGenerated: true}`
   - Facebook `6b0c90348541f09ecbea1940`: `metadata.facebook = {type: "reel"}`
