@@ -35,14 +35,21 @@ def mapper(iv, s, e):
 def timing(sents, keystr, audio):
     iv = intervals(audio); lens = [len(s) for s in sents]; at = mapper(iv, iv[0][0], iv[-1][1])
     gaps = [(iv[i][1], iv[i + 1][0]) for i in range(len(iv) - 1)]; bounds = []; acc = 0; tot = sum(lens); used = -1
-    for i in range(len(sents) - 1):
-        acc += lens[i]; T = at(acc / tot); best = None
-        for gi, (ga, gb) in enumerate(gaps):
-            if gi <= used: continue
-            d = abs((ga + gb) / 2 - T)
-            if best is None or d < best[0]: best = (d, gi)
-        if best and best[0] < 1.2: used = best[1]; bounds.append(gaps[best[1]])
-        else: bounds.append((T, T))
+    # 1º: se as n-1 maiores pausas batem com o esperado, usa elas (pausas de fim de frase são as maiores)
+    exp = []; ac = 0
+    for L in lens[:-1]: ac += L; exp.append(at(ac / tot))
+    top = sorted(sorted(range(len(gaps)), key=lambda g: gaps[g][1] - gaps[g][0], reverse=True)[:len(sents) - 1])
+    if len(top) == len(sents) - 1 and all(abs((gaps[g][0] + gaps[g][1]) / 2 - e) < 2.5 for g, e in zip(top, exp)):
+        bounds = [gaps[g] for g in top]
+    else:
+        for i in range(len(sents) - 1):
+            acc += lens[i]; T = at(acc / tot); best = None
+            for gi, (ga, gb) in enumerate(gaps):
+                if gi <= used: continue
+                d = abs((ga + gb) / 2 - T)
+                if best is None or d < best[0]: best = (d, gi)
+            if best and best[0] < 1.2: used = best[1]; bounds.append(gaps[best[1]])
+            else: bounds.append((T, T))
     starts = [iv[0][0]] + [b for _, b in bounds]; ends = [a for a, _ in bounds] + [iv[-1][1]]
     keys = set(norm(k) for k in keystr.split()); out = []
     for s, e, txt in zip(starts, ends, sents):
