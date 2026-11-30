@@ -1,52 +1,54 @@
 # Sistema da madrugada — Dúvida Cabeluda
 
-Este arquivo é o roteiro da tarefa agendada que roda toda madrugada. Ele cria **3 vídeos novos** de curiosidade e os **agenda direto** no Buffer às **11:30, 17:00 e 19:00** (no primeiro dia livre, normalmente o próprio dia) (horário de Brasília, -03:00), no Instagram, no TikTok e no Facebook.
+Este arquivo é o roteiro da tarefa agendada que roda toda madrugada. Ele cria **1 vídeo novo de curiosidade com mais de 1 minuto** (entre 65 e 80 segundos) e o **agenda direto** no Buffer às **19:00** (horário de Brasília, -03:00), no Instagram, no TikTok e no Facebook, no primeiro dia livre (normalmente o próprio dia).
+
+O vídeo tem que passar de 1 minuto porque o programa de recompensas do TikTok só paga vídeos com 1 minuto ou mais. **Nunca entregue um vídeo com menos de 62 segundos.**
 
 O dono do perfil delegou ao Claude a escolha dos temas, os roteiros, as legendas e os horários. Ele não aprova antes. Por isso o Revisor (etapa 3) é obrigatório e nada sai sem passar por ele.
 
 ## Preparação
 1. Chame `add_repo` com owner `escolhauteis-source`, repo `duvidacabeluda-videos` e access `push`. Depois clone com `git clone --depth 1` e trabalhe numa pasta `noite/` fora do repositório, por exemplo `/home/claude/noite/<key>/`.
 2. Leia `temas.md` (temas já usados, que não podem se repetir) e olhe os exemplos em `exemplos/`. O melhor modelo de qualidade é o `coruja`.
-3. No ElevenLabs, chame `account_get_usage`. Cada vídeo gasta cerca de 400 créditos. Se não houver créditos para os 3, faça só quantos couberem e avise no relatório.
-4. No Buffer (organização `6b0c8f567b9177bd6d03a2a5`), confira quantos posts estão agendados em cada canal. O plano grátis aceita no máximo 10 por canal. Se não houver 3 vagas livres em cada canal, faça só quantos couberem.
+3. No ElevenLabs, chame `account_get_usage`. Um vídeo de cerca de 70 segundos gasta uns 1.200 créditos. Se não houver créditos suficientes, não faça o vídeo e avise no relatório.
+4. No Buffer (organização `6b0c8f567b9177bd6d03a2a5`), confira quantos posts estão agendados em cada canal. O plano grátis aceita no máximo 10 por canal. Se não houver vaga em algum canal, não faça o vídeo e avise no relatório.
 
 ## 1. Espião: escolher os temas
 - Pesquise na web o que está em alta em curiosidades: perguntas do dia a dia, corpo humano, animais, comida, natureza e ciência simples.
-- Escolha 3 temas que não estejam em `temas.md`, que tenham uma pergunta-gancho forte ("Por que…?", "Como…?") e que dê para ilustrar com personagens.
-- Varie as áreas: por exemplo, 1 de animal, 1 de corpo humano e 1 de comida ou natureza.
+- Escolha 1 tema que não esteja em `temas.md`. Ele precisa ter uma pergunta-gancho forte ("Por que…?", "Como…?", "O que acontece se…?"), dar para ilustrar com personagens e ter **conteúdo para mais de 1 minuto**: uma explicação com várias etapas, ou um tema com 3 fatos surpreendentes.
+- Varie as áreas de um dia para o outro (animais, corpo humano, comida, natureza, ciência do dia a dia, espaço). Olhe as últimas linhas de `temas.md` para não repetir a área da véspera.
 
-## 2. Roteirista: escrever os roteiros
-Cada roteiro tem **6 frases curtas**, cerca de 20 a 25 segundos falados, em português do Brasil, com tom animado:
-1. A pergunta-gancho.
-2. A resposta direta, de impacto.
-3. e 4. O mecanismo, explicado de forma simples.
-5. Um detalhe surpreendente ou um "mas relaxa…".
-6. Um CTA. Varie entre "Comenta aí!", "Marca aquele amigo que…", "Manda pra quem…" e "Salva pra mostrar pra alguém!".
+## 2. Roteirista: escrever o roteiro
+O roteiro tem **de 13 a 16 frases curtas**, de 170 a 210 palavras no total (cerca de 65 a 80 segundos falados), em português do Brasil, com tom animado. Estrutura:
+1. **Gancho (frases 1 e 2):** a pergunta e, logo em seguida, o fato mais surpreendente do vídeo. Nada de enrolação no começo: metade do público sai antes dos 12 segundos.
+2. **Desenvolvimento (frases 3 a 6):** o mecanismo explicado passo a passo, de forma simples.
+3. **Chamada no meio (frase 7):** uma frase curta e natural pedindo para seguir, por exemplo "Se você curte descobrir essas coisas, segue o Dúvida Cabeluda!".
+4. **Virada (frases 8 a 12):** mais detalhes, um segundo e um terceiro fato surpreendente, um "mas tem mais…" que mantém a pessoa até o fim.
+5. **Fechamento (últimas 1 ou 2 frases):** uma conclusão de impacto e um CTA. Varie entre "Comenta aí!", "Marca aquele amigo que…", "Manda pra quem…" e "Salva pra mostrar pra alguém!".
 
-Escreva números por extenso (por exemplo, "duzentos e setenta"), porque é assim que a voz lê.
+Escreva números por extenso (por exemplo, "duzentos e setenta"), porque é assim que a voz lê. Conte as palavras antes de seguir.
 
 ## 3. Revisor: checar os fatos
-- Confirme cada afirmação dos roteiros com pelo menos uma fonte confiável na web (enciclopédia, universidade, órgão de saúde ou divulgação científica séria).
+- Confirme cada afirmação do roteiro com pelo menos uma fonte confiável na web (enciclopédia, universidade, órgão de saúde ou divulgação científica séria).
 - Se algo for duvidoso ou exagerado, reescreva a frase ou troque o tema. Nada de mito.
 - Só depois disso gere as narrações: refazer narração gasta créditos.
 
 ## 4. Narrador: gerar as vozes
-- Crie um flow novo com `creative_create_flow` e use-o para os 3 vídeos.
-- Para cada vídeo, chame `creative_generate_speech` com:
+- Crie um flow novo com `creative_create_flow`.
+- Chame `creative_generate_speech` uma vez, com:
   - `voice_id` `TX3LPaxmHKxFdv7VOQHJ` (Liam), `model_id` `eleven_v4`, `generations_count` 1
-  - texto = a tag `[curious]` ou `[excited]` + as 6 frases numa linha só
+  - texto = a tag `[curious]` ou `[excited]` + todas as frases numa linha só
 - Nunca repita a chamada para "tentar de novo", porque cada chamada cobra outra geração.
-- Pegue os `content_url` e os `duration_secs` com `creative_get_flow_run_status`.
-- Tente baixar cada MP3 com `curl -fsSL "<content_url>" -o noite/<key>/<key>.mp3`.
+- Pegue o `content_url` e o `duration_secs` com `creative_get_flow_run_status`. Se a duração ficar abaixo de 62 segundos, **não gere outra narração**: avise no relatório e siga em frente (a regra de não repetir geração vale mais).
+- Tente baixar o MP3 com `curl -fsSL "<content_url>" -o noite/<key>/<key>.mp3`.
 - **Se o download falhar** (a rede do Claude bloqueia `elevenlabsusercontent.com` enquanto o dono não liberar esse domínio nas configurações):
   - Termine as etapas 5 e 6 com o áudio provisório.
-  - Mande ao dono uma mensagem curta com o link do flow, os temas e a duração de cada narração. Peça para ele baixar os 3 MP3 e anexar nesta conversa.
-  - Quando os arquivos chegarem, identifique cada um pela duração (`ffprobe` contra `duration_secs`) e continue da etapa 6.
+  - Mande ao dono uma mensagem curta com o link do flow, o tema e a duração da narração. Peça para ele baixar o MP3 e anexar nesta conversa.
+  - Quando o arquivo chegar, confira a duração com `ffprobe` e continue da etapa 6.
 
 ## 5. Animador: montar as cenas (arte v2, obrigatório)
-Para cada vídeo, crie a pasta `noite/<key>/` com dois arquivos:
-- `<key>.json` com `key`, `title` (pergunta curta com `<span>` na parte de destaque), `palette` (`[escuro, médio, [3 cores de brilho]]`), `sentences` (as 6 frases, idênticas à narração) e `keys` (palavras que ficam amarelas na legenda).
-- `part.js` com `SCENES.<key> = [ ... ]`: **uma cena por frase**, cada uma com `build()` e, se precisar, `update(lt, r, cue)`.
+Crie a pasta `noite/<key>/` com dois arquivos:
+- `<key>.json` com `key`, `title` (pergunta curta com `<span>` na parte de destaque), `palette` (`[escuro, médio, [3 cores de brilho]]`), `sentences` (todas as frases, idênticas à narração) e `keys` (palavras que ficam amarelas na legenda).
+- `part.js` com `SCENES.<key> = [ ... ]`: **uma cena por frase** (de 13 a 16 cenas), cada uma com `build()` e, se precisar, `update(lt, r, cue)`. Os personagens principais podem ser definidos uma vez como função no topo do `part.js` e reaparecer em várias cenas, mudando pose, expressão, posição e acessórios. Varie o enquadramento (perto, longe, cenário, close num detalhe) para o vídeo não ficar repetitivo. Na cena da chamada do meio, use `follow(0.7)` ou um balão com o @.
 
 Depois rode:
 - `engine/build.sh noite/<key>`
@@ -84,16 +86,14 @@ Depois rode:
 
 ## 6. Render
 - Com o MP3 real, rode de novo o `prev.sh` (agora com `noite/<key>/<key>.mp3`) e confira a sincronia no `sheet.jpg`.
-- Depois renderize, no máximo 2 vídeos ao mesmo tempo:
-  - de `noite/<key>`, rode `python3 <repo>/engine/render.py <key>.json <key>.mp3 /home/claude/out/duvida_cabeluda_<key>.mp4`
-  - cada vídeo leva cerca de 2 a 3 minutos
-- Confira com `ffprobe` que o vídeo tem 1080×1920 e a duração da narração.
+- Depois renderize: de `noite/<key>`, rode `python3 <repo>/engine/render.py <key>.json <key>.mp3 /home/claude/out/duvida_cabeluda_<key>.mp4`. Um vídeo de 70 segundos leva cerca de 7 minutos; rode em segundo plano e espere terminar.
+- Confira com `ffprobe` que o vídeo tem 1080×1920 e a duração da narração (62 segundos ou mais).
 
 ## 7. Publicar
-- Copie os MP4 para `videos/` no repositório e acrescente os 3 temas em `temas.md`. Também copie `noite/<key>/` para `exemplos/<key>/`, mas só o `part.js` e o `<key>.json`.
-- Faça um commit só, com a mensagem `Madrugada <data>: <tema1>, <tema2>, <tema3>`, e dê push com `git -c push.negotiate=true push origin main`.
-- Link de cada vídeo: `https://raw.githubusercontent.com/escolhauteis-source/duvidacabeluda-videos/main/videos/duvida_cabeluda_<key>.mp4`
-- No Buffer, faça um `create_post` por vídeo e por canal, com `schedulingType` `automatic`, `mode` `customScheduled` e `dueAt` às `11:30:00-03:00`, `17:00:00-03:00` e `19:00:00-03:00` (um vídeo em cada horário), no **primeiro dia, a partir de hoje, que ainda não tenha nenhum post agendado** no Buffer (veja com `list_posts`). Assim nunca saem dois vídeos no mesmo horário, e se houver fila os novos vão para o dia seguinte.
+- Copie o MP4 para `videos/` no repositório e acrescente o tema em `temas.md`, com a área entre parênteses. Também copie `noite/<key>/` para `exemplos/<key>/`, mas só o `part.js` e o `<key>.json`.
+- Faça um commit só, com a mensagem `Madrugada <data>: <tema>`, e dê push com `git -c push.negotiate=true push origin main`.
+- Link do vídeo: `https://raw.githubusercontent.com/escolhauteis-source/duvidacabeluda-videos/main/videos/duvida_cabeluda_<key>.mp4`
+- No Buffer, faça um `create_post` por canal, com `schedulingType` `automatic`, `mode` `customScheduled` e `dueAt` às `19:00:00-03:00` do **primeiro dia, a partir de hoje, que ainda não tenha post às 19:00** no Buffer (veja com `list_posts`). Assim nunca saem dois vídeos no mesmo horário.
   - Instagram `6b0c8fde8541f09ecbea1717`: `metadata.instagram = {type: "reel", shouldShareToFeed: true, isAiGenerated: true}`
   - TikTok `6b0c90548541f09ecbea1a15`: `metadata.tiktok = {title: <pergunta>, isAiGenerated: true}`
   - Facebook `6b0c90348541f09ecbea1940`: `metadata.facebook = {type: "reel"}`
@@ -103,7 +103,7 @@ Depois rode:
 
 ## 8. Relatório
 Termine com uma mensagem curta ao dono:
-- os 3 temas e os horários agendados;
+- o tema, a duração do vídeo e o dia e horário agendados;
 - os créditos do ElevenLabs que sobraram;
 - quantos posts estão agendados por canal;
 - qualquer problema que tenha acontecido.
