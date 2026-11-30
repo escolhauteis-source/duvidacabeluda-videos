@@ -18,3 +18,6 @@
 - coruja — como a coruja vira a cabeça
 - vagalume — por que o vaga-lume brilha
 - elefante — por que o elefante tem orelhas grandes
+- dedos — por que os dedos enrugam na água
+- maca — por que a maçã fica marrom depois de cortada
+- gato — por que o gato ronrona

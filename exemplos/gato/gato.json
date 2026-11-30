@@ -1,0 +1,22 @@
+{
+ "key": "gato",
+ "title": "Por que o gato <span>ronrona?</span>",
+ "palette": [
+  "#1a0f2e",
+  "#3a1f5c",
+  [
+   "#ff9f43",
+   "#ff6bcb",
+   "#ffd166"
+  ]
+ ],
+ "sentences": [
+  "Por que o gato ronrona?",
+  "O ronrom nasce na garganta dele, lá na laringe, onde ficam as pregas vocais.",
+  "O ar passa e faz as pregas vibrarem bem rapidinho, tanto quando ele puxa o ar quanto quando solta.",
+  "Elas têm umas almofadinhas que deixam o som bem grave, de umas vinte e cinco vibrações por segundo.",
+  "Mas ronronar nem sempre é felicidade: ele também ronrona quando está nervoso ou machucado.",
+  "Marca aquele amigo que ama gato!"
+ ],
+ "keys": "gato ronrona ronrom garganta laringe pregas vocais vibrarem rapidinho puxa solta almofadinhas grave vinte cinco vibrações felicidade nervoso machucado marca"
+}

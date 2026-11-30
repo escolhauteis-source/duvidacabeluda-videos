@@ -1,0 +1,22 @@
+{
+ "key": "maca",
+ "title": "Por que a maçã <span>fica marrom?</span>",
+ "palette": [
+  "#2a0a0e",
+  "#5c1a1f",
+  [
+   "#ff5a5f",
+   "#7be07b",
+   "#ffc93c"
+  ]
+ ],
+ "sentences": [
+  "Por que a maçã fica marrom depois de cortada?",
+  "É uma reação com o oxigênio do ar!",
+  "Quando a faca corta, as células se abrem, e uma enzima da maçã encontra o oxigênio.",
+  "Ela transforma substâncias da fruta em pigmentos marrons chamados melaninas, o mesmo nome do pigmento da nossa pele!",
+  "Mas relaxa: ela não está estragada, e umas gotas de limão deixam a reação mais lenta.",
+  "Salva pra mostrar pra alguém!"
+ ],
+ "keys": "maçã marrom cortada reação oxigênio faca células enzima pigmentos melaninas pele relaxa estragada limão lenta salva"
+}
