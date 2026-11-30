@@ -1,0 +1,22 @@
+{
+ "key": "abacaxi",
+ "title": "O abacaxi <span>te morde?</span>",
+ "palette": [
+  "#0c2414",
+  "#174a28",
+  [
+   "#ffc93c",
+   "#7be07b",
+   "#ff8a3c"
+  ]
+ ],
+ "sentences": [
+  "Por que o abacaxi parece queimar a boca?",
+  "É que ele tem uma enzima chamada bromelina.",
+  "Ela quebra proteínas, e a sua língua é feita de proteína!",
+  "Então, enquanto você come o abacaxi, ele está tentando te digerir um pouquinho.",
+  "Mas relaxa: sua boca se regenera rapidinho, e o abacaxi cozido não faz isso, porque o calor desativa a enzima.",
+  "Marca aquele amigo que ama abacaxi!"
+ ],
+ "keys": "abacaxi queimar boca enzima bromelina quebra proteínas língua proteína digerir relaxa regenera cozido calor desativa marca amigo"
+}

@@ -1,0 +1,22 @@
+{
+ "key": "pipoca",
+ "title": "Por que a pipoca <span>estoura?</span>",
+ "palette": [
+  "#2a0d08",
+  "#5a1a10",
+  [
+   "#ff9f1c",
+   "#ff5a5f",
+   "#ffd24a"
+  ]
+ ],
+ "sentences": [
+  "Por que o milho de pipoca estoura?",
+  "Dentro de cada grão tem um pouquinho de água, presa numa casca dura.",
+  "Quando esquenta, essa água vira vapor e a pressão lá dentro vai subindo.",
+  "Perto dos cento e oitenta graus, a casca não aguenta e... POW!",
+  "O amido de dentro explode, vira uma espuma e esfria na hora, virando aquela pipoca branquinha.",
+  "Você prefere doce ou salgada? Comenta aí!"
+ ],
+ "keys": "pipoca estoura milho água casca dura vapor pressão subindo cento oitenta graus pow amido explode espuma esfria branquinha doce salgada comenta"
+}

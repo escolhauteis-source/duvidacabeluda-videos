@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1230}
+#bg{position:absolute;inset:0;background:var(--base)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75}
+#pc{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+#head{position:absolute;top:96px;left:0;right:0;text-align:center}
+.brand{display:inline-block;background:#FFC93C;color:#14213D;font:900 36px Montserrat;letter-spacing:3px;padding:14px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.qt{margin-top:26px;color:#fff;font:900 66px/1.1 Montserrat;text-shadow:0 6px 24px rgba(0,0,0,.5);padding:0 60px}
+.qt span{color:#FFC93C}
+#stage{position:absolute;left:90px;top:360px;width:900px;height:860px}
+#stage svg{width:900px;height:860px;overflow:visible}
+[data-a]{transform-box:fill-box;transform-origin:center}
+#cap{position:absolute;left:40px;right:40px;top:1300px;height:300px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 44px}
+.w{font:900 88px/1.1 Montserrat;color:#fff;text-transform:uppercase;-webkit-text-stroke:14px #0b1230;paint-order:stroke fill;display:inline-block;text-shadow:0 10px 30px rgba(0,0,0,.5)}
+.w.k{color:#FFC93C}
+.w.on{color:#FFC93C}
+.w.on.k{color:#FF6B70}
+#bar{position:absolute;left:0;bottom:0;height:16px;background:#FFC93C}
+</style></head>
+<body>
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><canvas id="pc" width="1080" height="1920"></canvas><div id="vig"></div></div>
+<div id="head"><div class="brand">DÚVIDA CABELUDA</div><div class="qt" id="qt"></div></div>
+<div id="stage"><svg id="svg" viewBox="-450 -430 900 860"></svg></div>
+<div id="cap"></div>
+<div id="bar"></div>
+<script>/*ENGINE*/</script>
+<script>/*SCENES*/</script>
+<script>
+const D = /*DATA*/;
+const TH = D.theme;
+document.getElementById('bg').style.setProperty('--base', TH.base);
+document.getElementById('qt').innerHTML = TH.title;
+const blobs = ['b1','b2','b3'].map((id,i)=>{const e=document.getElementById(id);e.style.background=TH.blobs[i];e.style.width=e.style.height=(i==2?620:760)+'px';return e;});
+const svg = document.getElementById('svg');
+svg.innerHTML = DEFS + (typeof DEFS2 !== "undefined" ? DEFS2 : "") + (typeof DEFS3 !== "undefined" ? DEFS3 : "") + (typeof DEFS4 !== "undefined" ? DEFS4 : "");
+const SC = SCENES[D.key];
+const roots = SC.map((sc,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=sc.build();g.style.display='none';svg.appendChild(g);if(sc.pre)sc.pre(g);return g;});
+const sent = D.sentences;
+const starts = sent.map((s,i)=> i==0 ? 0 : s.s - 0.12);
+const norm = w => w.toLowerCase().replace(/[^\wÀ-ÿ]/g,'');
+function cueFor(i){ return w => { const ss = sent[i]; const o = ss.words.find(x=>x.n.startsWith(norm(w))); return (o? o.s : ss.s) - starts[i]; }; }
+// caption chunks
+const chunks = [];
+sent.forEach(ss=>{ let cur=[]; ss.words.forEach((w,j)=>{ cur.push(w); const end=/[.,!?:]$/.test(w.w); if(cur.length>=3 || end || j==ss.words.length-1){ chunks.push(cur); cur=[]; } }); });
+const cap = document.getElementById('cap');
+const chunkEls = chunks.map(c=>c.map(w=>{const s=document.createElement('span');s.className='w'+(w.k?' k':'');s.textContent=w.w.replace(/[.,:]+$/,'');return s;}));
+// particles
+const P=[];{const R=rnd(99);for(let i=0;i<60;i++)P.push({x:R()*1080,y:R()*1920,r:1+R()*3.5,v:12+R()*40,ph:R()*6.28});}
+const pc=document.getElementById('pc').getContext('2d');
+let lastChunk=-1;
+function animGeneric(root, lt, cue){
+  root.querySelectorAll('[data-a]').forEach(el=>{
+    let d = el.dataset.w ? cue(el.dataset.w) - 0.05 : (+el.dataset.d || 0);
+    const p = (lt - d) / 0.45, a = el.dataset.a;
+    let tr='', op=1;
+    if(a=='pop'){ const s=eb(p); tr=`scale(${Math.max(0,s)})`; op=clamp(p*3); }
+    else if(a=='up'){ const s=eo(p); tr=`translateY(${(1-s)*90}px)`; op=clamp(p*2); }
+    else if(a=='left'){ const s=eo(p); tr=`translateX(${-(1-s)*260}px)`; op=clamp(p*2); }
+    else if(a=='right'){ const s=eo(p); tr=`translateX(${(1-s)*260}px)`; op=clamp(p*2); }
+    else if(a=='fade'){ op=clamp(p); }
+    el.style.transform=tr; el.style.opacity=op;
+  });
+}
+window.renderAt = function(t){
+  // background
+  blobs[0].style.left=(-200+Math.sin(t*.35)*160)+'px'; blobs[0].style.top=(120+Math.cos(t*.3)*140)+'px';
+  blobs[1].style.left=(520+Math.cos(t*.28)*170)+'px'; blobs[1].style.top=(900+Math.sin(t*.33)*180)+'px';
+  blobs[2].style.left=(100+Math.sin(t*.22+2)*200)+'px'; blobs[2].style.top=(1350+Math.cos(t*.25)*160)+'px';
+  pc.clearRect(0,0,1080,1920);
+  P.forEach(p=>{const y=((p.y - t*p.v)%1920+1920)%1920; const a=.25+.35*Math.sin(t*2+p.ph); pc.fillStyle=`rgba(255,255,255,${Math.max(0,a)})`; pc.beginPath(); pc.arc(p.x+Math.sin(t+p.ph)*14,y,p.r,0,7); pc.fill();});
+  // scenes
+  let si=0; for(let i=0;i<starts.length;i++) if(t>=starts[i]) si=i;
+  roots.forEach((r,i)=>{ if(i!=si && !(i==si-1 && t-starts[si]<0.25)) r.style.display='none'; });
+  const cur=roots[si]; cur.style.display='';
+  const lt=t-starts[si], cue=cueFor(si);
+  animGeneric(cur, lt, cue); SC[si].update && SC[si].update(lt, cur, cue);
+  const inP=eo(lt/0.35); cur.style.opacity = si==0?1:inP; cur.setAttribute('transform', `translate(0 ${Math.sin(t*1.6)*8}) scale(${si==0?1:0.9+0.1*inP})`);
+  if(si>0){ const prev=roots[si-1]; if(lt<0.25){ prev.style.display=''; prev.style.opacity=1-lt/0.25; prev.setAttribute('transform',`scale(${1+0.12*lt/0.25})`);} }
+  // captions
+  let ci=-1; chunks.forEach((c,i)=>{ if(t>=c[0].s-0.05) ci=i; });
+  const lastEnd = chunks[chunks.length-1].slice(-1)[0].e;
+  if(ci!=lastChunk){ cap.innerHTML=''; if(ci>=0) chunkEls[ci].forEach(e=>cap.appendChild(e)); lastChunk=ci; }
+  if(ci>=0){ const c=chunks[ci]; const k=0.75+0.25*eo((t-c[0].s+0.05)/0.18);
+    c.forEach((w,j)=>{ const e=chunkEls[ci][j]; const on = t>=w.s-0.04 && t<w.e+0.05; e.classList.toggle('on',on);
+      e.style.transform=`scale(${(on?1.05:1)*k})`; e.style.opacity = t>lastEnd+0.6?0:1; }); }
+  document.getElementById('bar').style.width=(1080*t/D.dur)+'px';
+};
+window.ready = document.fonts.ready.then(()=>true);
+</script></body></html>
