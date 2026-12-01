@@ -21,3 +21,4 @@
 - dedos — por que os dedos enrugam na água
 - maca — por que a maçã fica marrom depois de cortada
 - gato — por que o gato ronrona
+- lua — por que a gente sempre vê o mesmo lado da Lua (espaço)

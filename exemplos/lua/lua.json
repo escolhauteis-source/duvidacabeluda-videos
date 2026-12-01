@@ -1,0 +1,31 @@
+{
+ "key": "lua",
+ "title": "Por que a Lua mostra <span>sempre o mesmo lado?</span>",
+ "palette": [
+  "#070b24",
+  "#16205a",
+  [
+   "#7c8cff",
+   "#ffd166",
+   "#4dd8ff"
+  ]
+ ],
+ "sentences": [
+  "Por que a gente sempre vê o mesmo lado da Lua?",
+  "Parece que ela não gira, mas gira sim: dá uma volta em si mesma no mesmo tempo que leva pra rodear a Terra.",
+  "São uns vinte e sete dias pras duas coisas, então a mesma cara fica sempre virada pra nós.",
+  "E não é coincidência: lá atrás, a gravidade da Terra esticou a Lua e formou um calombo nela.",
+  "Esse calombo funcionou como um freio, e a Lua foi girando mais devagar.",
+  "Até que travou no ritmo certinho: é o travamento de maré.",
+  "Se você curte descobrir essas coisas, segue o Dúvida Cabeluda!",
+  "Mas tem mais: o famoso lado escuro da Lua não é escuro.",
+  "Ele recebe luz do Sol, e na lua nova fica todo iluminado.",
+  "Ninguém tinha visto esse lado até mil novecentos e cinquenta e nove, nas fotos da sonda soviética Luna três.",
+  "E como a Lua balança um pouquinho, daqui dá pra ver uns cinquenta e nove por cento dela.",
+  "O mais louco: ela se afasta da gente quase quatro centímetros por ano.",
+  "E as marés também freiam a Terra, deixando os dias um tiquinho mais longos.",
+  "Num futuro distante, o dia vai ter mais de vinte e quatro horas!",
+  "Comenta aí: você sabia que a Lua gira?"
+ ],
+ "keys": "lua lado gira volta terra vinte sete dias coincidência gravidade esticou calombo freio devagar travou travamento maré segue escuro sol iluminado mil novecentos cinquenta nove luna balança cinquenta nove afasta quatro centímetros marés freiam longos vinte quatro horas comenta"
+}
